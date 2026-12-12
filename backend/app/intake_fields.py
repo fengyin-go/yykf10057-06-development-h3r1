@@ -725,6 +725,78 @@ class ThresholdInput(Intake):
     )
 
 
+class IssuanceInput(Intake):
+    '源厂档案员在签发登记中核对签发编号和规则集编号，由负责人执行签发规则包。'
+    field_1: str = Field(
+        alias='签发编号',
+        min_length=1,
+    )
+    field_2: str = Field(
+        alias='规则集编号',
+        min_length=1,
+    )
+    field_3: str = Field(
+        alias='签发时间',
+        min_length=1,
+    )
+    field_4: str | None = Field(
+        alias='规则集名称',
+        default=None,
+    )
+    field_5: str | None = Field(
+        alias='内容摘要',
+        default=None,
+    )
+    field_6: str | None = Field(
+        alias='登记编号',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='负责人',
+        default=None,
+    )
+    field_8: str | None = Field(
+        alias='附注',
+        default=None,
+    )
+
+
+class TrialrunInput(Intake):
+    '分厂值班员在试跑申请中核对签发编号和内容摘要，由负责人执行受理申请。'
+    field_1: str = Field(
+        alias='签发编号',
+        min_length=1,
+    )
+    field_2: str | None = Field(
+        alias='申请编号',
+        default=None,
+    )
+    field_3: str | None = Field(
+        alias='内容摘要',
+        default=None,
+    )
+    field_4: str | None = Field(
+        alias='数据行数',
+        default=None,
+    )
+    field_5: str | None = Field(
+        alias='试跑结果',
+        default=None,
+    )
+    field_6: str | None = Field(
+        alias='登记编号',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='负责人',
+        default=None,
+    )
+    field_8: str | None = Field(
+        alias='附注',
+        default=None,
+    )
+
+
 PAYLOADS = {
     'dataset': DatasetInput,
     'rule': RuleInput,
@@ -746,4 +818,6 @@ PAYLOADS = {
     'handover': HandoverInput,
     'fieldmap': FieldmapInput,
     'threshold': ThresholdInput,
+    'issuance': IssuanceInput,
+    'trialrun': TrialrunInput,
 }
